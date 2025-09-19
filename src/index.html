@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather App</title>
+  <link href="./output.css" rel="stylesheet">
+  <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    rel="stylesheet"
+/>
+</head>
+<body>
+
+  <div class="w-screen h-creen p-4">
+    <!-- navbar  -->
+    <nav class="flex items-center justify-between ">
+      <h1 class=" text-lg md:text-3xl font-bold text-center text-[#AE75DA]">🌤️ Weather Info</h1>
+      <div class="flex items-center justify-center gap-4">
+        <input class="focus:outline-[#AE75DA] rounded-2xl p-1.5 " type="text" id="cityInput" placeholder="Enter city name">
+        <button id="Search" class=" rounded-lg py-1 px-4 text-lg bg-[#9e52d8] font-medium text-white shadow-xl shadow-[#AE75DA]">Search</button>
+      </div>
+    </nav>
+    
+<!-- section-1  -->
+  <div id="box" class=" h-88 rounded-lg mt-6 flex items-end justify-between bg-[#AE75DA] text-white shadow-xl shadow-[#AE75DA]  bg-center bg-no-repeat bg-cover">
+    <div class="flex flex-col gap-1 p-4">
+      <p class="text-4xl font-semibold ">
+        <i id="icon"></i>
+      </p>
+      <p id="temp" class="text-6xl md:text-8xl font-semibold "></p>
+      <p id="name" class=" text-md md:text-xl font-semibold "></p>
+
+    </div>
+  <div class="flex flex-col gap-1 p-4">
+      <p id="weather-written" class="text-3xl md:text-5xl font-semibold "></p>
+
+    </div>
+  </div>
+<div class="grid gap-4 xl:grid-cols-2">
+  <!-- section-2  -->
+   <div class="p-4 grid grid-cols-2 rounded-xl mt-12 shadow-xl shadow-[#AE75DA] md:w-150">
+    <!-- card-1  -->
+    <div class="flex items-center border-r">
+      <i class="ri-drop-fill text-3xl md:text-6xl text-[#AE75DA]"></i>
+   <div class="ml-2">  
+     <p class=" text-2xl md:text-3xl">Humidity</p>
+      <p id="humidity" class="text-2xl md:text-3xl font-bold"></p></div>
+    </div>
+       <!-- card-2  -->
+       <div class="flex items-center border-l p-2">
+      <i class="ri-sun-fill text-3xl md:text-6xl text-[#AE75DA]"><i class=" text-2xl md:text-4xl ri-arrow-up-line"></i></i>
+   <div class="ml-2">  
+     <p class="text-2xl md:text-3xl">Sunrise</p>
+      <p id="sunrisetime" class="text-2xl md:text-3xl font-bold"></p></div>
+    </div>
+       <!-- card-3  -->
+       
+    <div class="flex items-center border-r">
+      <i class="ri-windy-fill text-3xl md:text-6xl text-[#AE75DA]"></i>
+   <div class="ml-2">  
+     <p class="text-2xl md:text-3xl">Wind</p>
+      <p id="windspeed" class="text-2xl md:text-3xl font-bold"></p></div>
+    </div>
+       <!-- card-4  -->
+       <div class="flex items-center border-l p-2">
+      <i class="ri-sun-fill text-3xl md:text-6xl text-[#AE75DA]"><i class=" text-2xl md:text-4xl ri-arrow-down-line"></i></i>
+   <div class="ml-2">  
+     <p class="text-2xl md:text-3xl">Sunset</p>
+      <p id="sunsettime" class="text-2xl md:text-3xl font-bold"></p></div>
+    </div>
+
+   </div>
+
+   <!-- section-3  -->
+  <div class="p-4 grid grid-cols-2 rounded-xl mt-12 shadow-xl shadow-[#AE75DA] md:w-150">
+    <!-- card-1  -->
+    <div class="flex items-center border-r">
+      <i class="ri-temp-hot-fill text-3xl md:text-6xl text-[#AE75DA]"></i>
+   <div class="ml-2">  
+     <p class="text-2xl md:text-3xl">Feel like Temp</p>
+      <p id="feel-like-temp" class="text-2xl md:text-3xl font-bold"></p></div>
+    </div>
+       <!-- card-2  -->
+       <div class="flex items-center border-l p-2">
+      <i class="ri-temp-cold-line text-3xl md:text-6xl text-[#AE75DA]"></i>
+   <div class="ml-2">  
+     <p class="text-2xl md:text-3xl">Min Temp</p>
+      <p id="mintemp" class="text-2xl md:text-3xl font-bold"></p></div>
+    </div>
+       <!-- card-3  -->
+       
+    <div class="flex items-center border-r">
+      <i class="ri-glasses-line text-3xl md:text-6xl text-[#AE75DA]"></i>
+   <div class="ml-2">  
+     <p class="text-2xl md:text-3xl">Visibility</p>
+      <p id="visibility" class="text-2xl md:text-3xl font-bold"></p></div>
+    </div>
+       <!-- card-4  -->
+       <div class="flex items-center border-l p-2">
+      <i class="ri-temp-hot-line text-3xl md:text-6xl text-[#AE75DA]"></i>
+   <div class="ml-2">  
+     <p class="text-2xl md:text-3xl">Max Temp</p>
+      <p id="maxtemp" class="text-2xl md:text-3xl font-bold"></p></div>
+    </div>
+
+   </div>
+   </div>
+  </div>
+
+
+
+
+
+  <script src="script.js"></script>
+  </body>
+    </html>
