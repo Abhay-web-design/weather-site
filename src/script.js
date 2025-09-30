@@ -6,6 +6,7 @@ let Search = document.querySelector("#Search");
 
 
 async function getweather(city) {
+  try{
     let rawdata = await fetch(apiurl + city + `&appid=${apikey}`);
     let data = await rawdata.json();
  document.querySelector("#temp").innerText=`${data.main.temp}℃`;
@@ -40,34 +41,38 @@ document.querySelector("#sunsettime").innerText = `${sunsettime}`;
  if(data.weather[0].main == "Clouds"){
   document.querySelector("#icon").innerHTML = `<i class="ri-cloudy-fill"></i>`;
   document.querySelector("#box").classList.add("bg-[url(cloudy.jpg)]");
- };
- if(data.weather[0].main == "Haze"){
-  document.querySelector("#icon").innerHTML = `<i class="ri-haze-fill"></i>`;
-   document.querySelector("#box").classList.add("bg-[url(sunrise.jpg)]");
- };
-  if(data.weather[0].main == "Rain"){
-  document.querySelector("#icon").innerHTML = `<i class="ri-heavy-showers-fill"></i>`;
-  document.querySelector("#box").classList.add("bg-[url(rain.png)]");
- };
-  if(data.weather[0].main == "Clear"){
-  document.querySelector("#icon").innerHTML = `<i class="ri-sun-fill"></i>`;
-     document.querySelector("#box").classList.add("bg-[url(clear.jpg)]");
- };
-  if(data.weather[0].main == "Fog"){
-  document.querySelector("#icon").innerHTML = `<i class="ri-foggy-fill"></i>`;
-     document.querySelector("#box").classList.add("bg-[url(fog.jpg)]");
- };
-   if(data.weather[0].main == "Mist"){
-  document.querySelector("#icon").innerHTML = `<i class="ri-mist-fill"></i>`;
-     document.querySelector("#box").classList.add("bg-[url(sunrise.jpg)]");
- };
- document.querySelector("#weather-written").innerText = `${data.weather[0].main}`;
- document.querySelector("#mintemp").innerText = `${data.main.temp_min}℃`;
- document.querySelector("#maxtemp").innerText = `${data.main.temp_max}℃`;
- document.querySelector("#feel-like-temp").innerText = `${data.main.feels_like}℃`;
- document.querySelector("#visibility").innerText = `${data.visibility / 1000} KM`;
-}
+      };
+      if(data.weather[0].main == "Haze"){
+        document.querySelector("#icon").innerHTML = `<i class="ri-haze-fill"></i>`;
+        document.querySelector("#box").classList.add("bg-[url(sunrise.jpg)]");
+      };
+        if(data.weather[0].main == "Rain"){
+        document.querySelector("#icon").innerHTML = `<i class="ri-heavy-showers-fill"></i>`;
+        document.querySelector("#box").classList.add("bg-[url(rain.png)]");
+      };
+        if(data.weather[0].main == "Clear"){
+        document.querySelector("#icon").innerHTML = `<i class="ri-sun-fill"></i>`;
+          document.querySelector("#box").classList.add("bg-[url(clear.jpg)]");
+      };
+        if(data.weather[0].main == "Fog"){
+        document.querySelector("#icon").innerHTML = `<i class="ri-foggy-fill"></i>`;
+          document.querySelector("#box").classList.add("bg-[url(fog.jpg)]");
+      };
+        if(data.weather[0].main == "Mist"){
+        document.querySelector("#icon").innerHTML = `<i class="ri-mist-fill"></i>`;
+          document.querySelector("#box").classList.add("bg-[url(sunrise.jpg)]");
+      };
+      document.querySelector("#weather-written").innerText = `${data.weather[0].main}`;
+      document.querySelector("#mintemp").innerText = `${data.main.temp_min}℃`;
+      document.querySelector("#maxtemp").innerText = `${data.main.temp_max}℃`;
+      document.querySelector("#feel-like-temp").innerText = `${data.main.feels_like}℃`;
+      document.querySelector("#visibility").innerText = `${data.visibility / 1000} KM`;
+      }
 
+catch(error){
+ alert("Enterd city has no wheather informations");
+}
+}
 Search.addEventListener("click",()=>{
   getweather(city.value);
 });
